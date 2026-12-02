@@ -1,131 +1,258 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title></title>
-    <style>
-        body {
-            background-color: #000;
-            color: #00ff41;
-            font-family: 'Courier New', Courier, monospace;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        #matrix {
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: -1;
-            opacity: 0.15;
-        }
-
-        .terminal {
-            background: rgba(0, 0, 0, 0.85);
-            border: 1px solid #00ff41;
-            width: 90%;
-            max-width: 900px;
-            height: 80vh; /* Altura fixa para parecer um console */
-            padding: 25px;
-            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
-            position: relative;
-            overflow-y: auto; /* Scroll interno caso o blog cresça */
-        }
-
-        /* Custom Scrollbar para manter o estilo */
-        .terminal::-webkit-scrollbar { width: 8px; }
-        .terminal::-webkit-scrollbar-thumb { background: #00ff41; }
-
-        h1 { font-size: 1.4rem; border-bottom: 2px solid #00ff41; padding-bottom: 10px; }
-        h2 { font-size: 1.1rem; color: #fff; margin-top: 30px; text-transform: uppercase; }
-
-        .category-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
-
-        .post-link {
-            border: 1px dashed #00ff41;
-            padding: 10px;
-            display: block;
-            color: #00ff41;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .post-link:hover {
-            background: #00ff41;
-            color: #000;
-            font-weight: bold;
-        }
-
-        .status-bar {
-            background: #00ff41;
-            color: #000;
-            padding: 2px 10px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            font-size: 0.8rem;
-        }
-
-        .blink { animation: blinker 1s linear infinite; }
-        @keyframes blinker { 50% { opacity: 0; } }
-
-        /* Efeito de Scanline */
-        .terminal::after {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
-            background-size: 100% 4px;
-            pointer-events: none;
-        }
-    </style>
-</head>
-<body>
-
-    <canvas id="matrix"></canvas>
-
-  
+    <title>RFID Barreto | Automação, Rastreabilidade e Inteligência Logística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script>
-        const canvas = document.getElementById('matrix');
-        const ctx = canvas.getContext('2d');
-
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*()*&^";
-        const fontSize = 16;
-        const columns = canvas.width / fontSize;
-        const drops = Array(Math.floor(columns)).fill(1);
-
-        function draw() {
-            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "#0F0";
-            ctx.font = fontSize + "px monospace";
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = letters.charAt(Math.floor(Math.random() * letters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
-                drops[i]++;
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            blue: '#0F172A',
+                            accent: '#2563EB',
+                            light: '#F8FAFC'
+                        }
+                    }
+                }
             }
         }
-
-        setInterval(draw, 33);
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
     </script>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-800 font-sans antialiased">
+
+    <!--
+        Menu Principal
+    -->
+    <nav class="fixed w-full bg-brand-blue/95 text-white backdrop-blur-md z-50 shadow-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center space-x-3">
+                    
+                </div>
+
+                <!--
+                        Main MENU
+                -->
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#inicio" class="hover:text-brand-accent transition-colors">Início</a>
+                    <a href="#portfolio" class="hover:text-brand-accent transition-colors">Portfólio</a>
+                    <a href="#portfolio" class="hover:text-brand-accent transition-colors">Parceiros</a>
+                    <a href="#contato" class="hover:text-brand-accent transition-colors">Colab</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!--
+        Middleware Cyrax
+    -->
+    <section id="inicio" class="pt-32 pb-24 md:pt-48 md:pb-40 bg-gradient-to-br from-brand-blue via-slate-900 to-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.15),transparent_45%)]"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <!-- Container principal alinhado ao centro -->
+                <div class="max-w-3xl mx-auto text-center flex flex-col items-center space-y-6">
+            
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-none text-white">
+                        O Middleware <span class="text-brand-accent">Cyrax</span> conecta a tecnologia RFID à sua operação.
+                    </h1>
+            
+                    <p class="text-lg text-slate-300 max-w-xl mx-auto">
+                        Desenvolvido pela RFID Barreto, ele cria ecossistemas completos para eliminar falhas, acelerar inventários e blindar sua cadeia logística com inteligência em tempo real.
+                    </p>
+            
+                    <div class="pt-4 flex flex-wrap gap-4 justify-center">
+                        <a href="#solucoes" class="bg-brand-accent hover:bg-blue-700 px-8 py-4 rounded-lg font-bold text-white shadow-xl hover:shadow-blue-500/20 transition-all transform hover:-translate-y-1">
+                        Conhecer Nossas Soluções
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+        Quem Somos
+    -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+               
+                <p class="text-3xl sm:text-4xl font-black text-brand-blue tracking-tight">Tecnologia que transforma operações complexas em fluxos previsíveis</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-8 rounded-2xl bg-brand-light border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-100 text-brand-accent rounded-xl flex items-center justify-center text-xl font-bold mb-6">01</div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Engenharia de Hardware</h3>
+                    <p class="text-slate-600 leading-relaxed">Desenvolvimento e homologação de tags, antenas e portais sob medida para o ambiente físico da sua operação, incluindo superfícies metálicas e ambientes hostis.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-brand-light border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-100 text-brand-accent rounded-xl flex items-center justify-center text-xl font-bold mb-6">02</div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Middleware & Integração</h3>
+                    <p class="text-slate-600 leading-relaxed">Sistemas inteligentes que filtram e consolidam os dados de leitura em tempo real, fornecendo integração direta, transparente e segura com seu ERP ou WMS atual.</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-brand-light border border-slate-100 hover:shadow-xl transition-all duration-300">
+                    <div class="w-12 h-12 bg-blue-100 text-brand-accent rounded-xl flex items-center justify-center text-xl font-bold mb-6">03</div>
+                    <h3 class="text-xl font-bold text-brand-blue mb-3">Consultoria de Processos</h3>
+                    <p class="text-slate-600 leading-relaxed">Estudo detalhado de viabilidade, mapeamento de processos industriais e acompanhamento integral no pós-implementação para garantir o máximo ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+        Produtos
+    -->
+    <section id="solucoes" class="py-20 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+               
+                <p class="text-3xl sm:text-4xl font-black text-brand-blue tracking-tight">O que fazemos pelo seu negócio</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-warehouse text-brand-accent text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-brand-blue mb-2">Controle de Estoque & WMS</h3>
+                        <p class="text-sm text-slate-600">Inventários completos realizados em minutos com coletores móveis, eliminando conferências manuais.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-door-open text-brand-accent text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-brand-blue mb-2">Portais de Expedição Automática</h3>
+                        <p class="text-sm text-slate-600">Validação instantânea de pallets fechados na entrada ou saída da doca, sem a necessidade de abertura de caixas.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-dolly text-brand-accent text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-brand-blue mb-2">Rastreamento de Ativos Fixos</h3>
+                        <p class="text-sm text-slate-600">Gestão e localização ágil de ferramentas, frotas, equipamentos médicos, moldes industriais e notebooks de TI.</p>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200/60 flex flex-col justify-between">
+                    <div>
+                        <i class="fas fa-industry text-brand-accent text-3xl mb-4"></i>
+                        <h3 class="font-bold text-lg text-brand-blue mb-2">Monitoramento de Produção</h3>
+                        <p class="text-sm text-slate-600">Mapeamento em tempo real do fluxo fabril (WIP), identificando gargalos e registrando o histórico de montagem.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+        Portfólio
+    -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+               
+                <p class="text-3xl sm:text-4xl font-black text-brand-blue tracking-tight">Projetos Implantados com Resultados Reais</p>
+            </div>
+
+            <div class="space-y-12">
+                <!-- Case 1 -->
+                <div class="grid md:grid-cols-12 gap-8 items-center bg-brand-light p-6 md:p-10 rounded-2xl border border-slate-100">
+                    <div class="md:col-span-5 space-y-4">
+                    
+                        <h3 class="text-2xl font-bold text-brand-blue">Rastreabilidade Avançada de Rack de Peças</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            Implementação de tags robustas UHF resistentes a altas temperaturas para rastreamento de moldes e peças metálicas críticas durante o processo produtivo.
+                        </p>
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200/60">
+                                <span class="block text-2xl font-black text-brand-accent">+99.4%</span>
+                                <span class="text-xs text-slate-500">Acurácia de Linha</span>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200/60">
+                                <span class="block text-2xl font-black text-brand-accent">-70%</span>
+                                <span class="text-xs text-slate-500">Tempo de Busca</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <!--
+        Google Analytics
+    -->
+    <section id="contato" class="py-20 bg-brand-blue text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid md:grid-cols-12 gap-12">
+                <div class="md:col-span-5 space-y-6">
+                    <h2 class="text-3xl font-black tracking-tight">Pronto para blindar sua operação?</h2>
+                    <p class="text-slate-400">
+                        Entre em contato com o nosso time de engenheiros de aplicação para agendar um estudo inicial de viabilidade técnica.
+                    </p>
+                    <div class="space-y-4 font-medium text-slate-300">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-brand-accent"></i>
+                            <span>contato@rfidbarreto.com.br</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-phone-alt text-brand-accent"></i>
+                            <span>+55 (62) 99871-0059</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-brand-accent"></i>
+                            <span>Goiania Goias.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-7 bg-slate-900/60 p-8 rounded-2xl border border-slate-800 backdrop-blur-sm">
+                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Mensagem enviada com sucesso! Entraremos em contato.');">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">E-mail Corporativo</label>
+                                <input type="email" required class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-brand-accent transition-colors">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Telefone / WhatsApp</label>
+                                <input type="text" required class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-brand-accent transition-colors">
+                            </div>
+                           
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-400 uppercase mb-2">Descreva seu Desafio Logístico ou Operacional</label>
+                            <textarea rows="4" required class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:border-brand-accent transition-colors"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-accent hover:bg-blue-700 p-4 rounded-lg font-bold transition-colors shadow-lg shadow-blue-500/10">
+                            Solicitar Análise de Viabilidade
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--
+        Footer
+    -->
+    <footer class="bg-black text-slate-600 py-8 border-t border-slate-900 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 RFID Barreto. Todos os direitos reservados.</p>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-slate-400">Políticas de Privacidade</a>
+                <a href="#" class="hover:text-slate-400">Termos de Uso</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
